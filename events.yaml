@@ -21,70 +21,69 @@
 #     year, occurrences, status, source_url, confidence, last_checked, calendar_event_ids
 
 events:
-  - id: burning-man
-    name: Burning Man
-    category: festival
-    typical_window: "ends on US Labor Day; runs the preceding 8 days"
+  - id: last-chance-regatta
+    name: Port Townsend Last Chance Regatta
+    category: sailing
+    typical_window: "End of October or Early November"
     source_type: free_text
     search_hints:
-      - "burning man dates"
-      - "site:burningman.org event dates"
-    authoritative_source: https://burningman.org
+      - "PTSA Last Chance regatta"
+      - "site:ptsail.org/ Last Chance regatta"
+    authoritative_source: https://ptsail.org/
     research_group: null
-    notes: "Extremely regular pattern — estimate is very safe if official page is quiet."
+    
     history:
       - year: 2025
         occurrences:
-          - {start: 2025-08-24, end: 2025-09-01}
+          - {start: 2025-11-01, end: 2025-11-01}
       - year: 2024
         occurrences:
-          - {start: 2024-08-25, end: 2024-09-02}
-      - year: 2023
-        occurrences:
-          - {start: 2023-08-27, end: 2023-09-04}
+          - {start: 2024-11-26, end: 2024-11-26}
     current:
       year: 2026
       occurrences: []
       status: searching
       source_url: null
       confidence: null
-      last_checked: null
+      last_checked: 2026-04-21
       calendar_event_ids: []
 
-  - id: bumbershoot
-    name: Bumbershoot
+  - id: rhodyfestival
+    name: Rhody Fest
     category: festival
-    typical_window: "Labor Day weekend in Seattle"
+    typical_window: "May in Port Townsend"
     source_type: free_text
     search_hints:
-      - "bumbershoot dates"
-      - "bumbershoot lineup 2026"
-    authoritative_source: https://bumbershoot.com
+      - "Rhody Fest"
+      - "Jefferson County, WA Rhody Festival"
+    authoritative_source: https://rhodyfestival.org/
     research_group: null
-    notes: "Dates typically announced later than Burning Man's. Watch for spring/summer announcements."
+    notes: "Runs Wed–Sun spanning the 3rd Saturday of May (Grand Parade day). Very regular pattern since 1935; /estimate-event is safe if the official page is quiet."
     history:
       - year: 2025
         occurrences:
-          - {start: 2025-08-30, end: 2025-08-31}
+          - {start: 2025-05-14, end: 2025-05-18}
       - year: 2024
         occurrences:
-          - {start: 2024-08-31, end: 2024-09-01}
+          - {start: 2024-05-15, end: 2024-05-19}
       - year: 2023
         occurrences:
-          - {start: 2023-09-02, end: 2023-09-03}
+          - {start: 2023-05-17, end: 2023-05-21}
     current:
       year: 2026
-      occurrences: []
-      status: searching
-      source_url: null
-      confidence: null
-      last_checked: null
-      calendar_event_ids: []
+      occurrences:
+        - {start: 2026-05-13, end: 2026-05-17}
+      status: on_calendar
+      source_url: https://rhodyfestival.org/
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - 27eeumlrg5afrs5dhfo6ge38ic
 
   - id: wdfw-shrimp-area-8-1
     name: "Shrimp Season — Marine Area 8-1 (Deception Pass / Hope Is. / Skagit Bay)"
     category: shellfish
-    typical_window: "May, a handful of open days"
+    typical_window: "May and or June, a handful of open days"
     source_type: regulatory_table
     search_hints:
       - "WDFW spot shrimp season Marine Area 8-1"
@@ -95,14 +94,182 @@ events:
     history:
       - year: 2025
         occurrences:
-          - {start: 2025-05-07, end: 2025-05-07}
-          - {start: 2025-05-10, end: 2025-05-10}
-          - {start: 2025-05-14, end: 2025-05-14}
+          - {start: 2025-05-21, end: 2025-05-21}
+          - {start: 2025-06-06, end: 2025-06-06}
     current:
       year: 2026
-      occurrences: []
-      status: searching
-      source_url: null
-      confidence: null
-      last_checked: null
-      calendar_event_ids: []
+      occurrences:
+        - {start: 2026-06-08, end: 2026-06-08}
+        - {start: 2026-06-22, end: 2026-06-22}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - hcc9j78b0edr8dvi7k08tiahrg
+        - 2n4ostqqv9den7chbepnl3ffqo
+
+
+  - id: wdfw-shrimp-area-7-south
+    name: "Shrimp Season — Marine Area 7-South (Iceberg Point, Point Colville, Biz Point, Salmon Bank)"
+    category: shellfish
+    typical_window: "Late May and early June, a handful of open days"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 7 South"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "WDFW publishes all Puget Sound shrimp openers together — research_group lets us fetch once and share across all wdfw-shrimp-* entries. Area 7 South sometimes has section-scoped openings (e.g. Iceberg Point only); those are captured as their own occurrences in history."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-21, end: 2025-05-23}
+          - {start: 2025-06-06, end: 2025-06-07}
+          - {start: 2025-06-20, end: 2025-06-21}
+    current:
+      year: 2026
+      occurrences:
+        - {start: 2026-05-24, end: 2026-05-24}
+        - {start: 2026-05-26, end: 2026-05-26}
+        - {start: 2026-06-07, end: 2026-06-08}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - jur45sae2pgsmhnpb68tip23fg
+        - c9ss3m1ahc8b9rf3ilpsr11d38
+        - 06f45ku5m9pm83u0qe34pabbhc
+
+  - id: wdfw-shrimp-area-7-east
+    name: "Shrimp Season — Marine Area 7-East (N. Rosario Strait, Bellingham Bay, Sucia/Matia Islands, Strait of Georgia)"
+    category: shellfish
+    typical_window: "Late May and early June, a handful of open days"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 7 East"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "WDFW publishes all Puget Sound shrimp openers together — research_group lets us fetch once and share across all wdfw-shrimp-* entries."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-21, end: 2025-05-23}
+          - {start: 2025-06-06, end: 2025-06-07}
+    current:
+      year: 2026
+      occurrences:
+        - {start: 2026-05-24, end: 2026-05-24}
+        - {start: 2026-05-26, end: 2026-05-26}
+        - {start: 2026-06-07, end: 2026-06-08}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - vsgmqlpd4tksj7fib1hojgdh2o
+        - u15h5m2nqrkqk1jcloqin01gks
+        - qq4bdctdqbmmpov8pm7lb11g7g
+
+  - id: wdfw-shrimp-area-7-west
+    name: "Shrimp Season — Marine Area 7-West (San Juan Channel, Speiden Channel, Stuart/Waldron Islands)"
+    category: shellfish
+    typical_window: "Late May through July, multiple open days"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 7 West"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "WDFW publishes all Puget Sound shrimp openers together. Area 7-West typically gets more open days than neighboring sub-areas — watch for July openers that 7-East/7-South don't get."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-21, end: 2025-05-23}
+          - {start: 2025-06-06, end: 2025-06-07}
+          - {start: 2025-06-20, end: 2025-06-21}
+          - {start: 2025-07-18, end: 2025-07-19}
+    current:
+      year: 2026
+      occurrences:
+        - {start: 2026-05-24, end: 2026-05-24}
+        - {start: 2026-05-26, end: 2026-05-26}
+        - {start: 2026-06-07, end: 2026-06-08}
+        - {start: 2026-06-21, end: 2026-06-22}
+        - {start: 2026-07-18, end: 2026-07-20}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - glrho43ff8k6iak3aou01l2tjk
+        - ev2i9hsmoqoalpk7md47r56fkc
+        - v2ch806jgtadc2gh6geb226nj8
+        - 2fq1cs6j8farupfgflj7j86epc
+        - claus3tkcfa2k7jhfr0f5sp02k
+
+  - id: wdfw-shrimp-area-6
+    name: "Shrimp Season — Marine Area 6 (Port Angeles Harbor, E. Strait of Juan de Fuca; excludes Discovery Bay District)"
+    category: shellfish
+    typical_window: "Late May through July, multiple open days"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 6"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "Does NOT include the Discovery Bay Shrimp District, which is an embedded sub-district of Area 6 with a completely different schedule (typically one open day only, 9am–3pm). If you shrimp Discovery Bay, add `wdfw-shrimp-discovery-bay` as a separate entry."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-21, end: 2025-05-23}
+          - {start: 2025-06-06, end: 2025-06-07}
+          - {start: 2025-06-20, end: 2025-06-21}
+          - {start: 2025-07-18, end: 2025-07-19}
+    current:
+      year: 2026
+      occurrences:
+        - {start: 2026-05-24, end: 2026-05-24}
+        - {start: 2026-05-26, end: 2026-05-26}
+        - {start: 2026-06-07, end: 2026-06-08}
+        - {start: 2026-06-21, end: 2026-06-22}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - nfpd3q0jm8ost6n8mdebragank
+        - 66ld09ks2hi3lvv1rtp638daec
+        - gqufgv8ckogs303fbn59jpt4pk
+        - ho3k73t5v6a4c41taofd74ehmg
+
+  - id: wdfw-shrimp-area-8-2
+    name: "Shrimp Season — Marine Area 8-2 (Port Susan, Port Gardner, Everett)"
+    category: shellfish
+    typical_window: "May and June, a handful of open days (9am–1pm)"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 8-2"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "Marine Area 8 is always subdivided into 8-1 and 8-2 — no combined Area 8 exists in WDFW regulations. Schedules for 8-1 and 8-2 are often identical but checked independently."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-21, end: 2025-05-21}
+          - {start: 2025-06-06, end: 2025-06-06}
+    current:
+      year: 2026
+      occurrences:
+        - {start: 2026-06-08, end: 2026-06-08}
+        - {start: 2026-06-22, end: 2026-06-22}
+      status: on_calendar
+      source_url: https://wdfw.wa.gov/newsroom/news-release/recreational-spot-shrimp-fishery-open-may-24-most-puget-sound
+      confidence: high
+      last_checked: 2026-04-21
+      calendar_event_ids:
+        - v87oovtuec32begh0q92gdv29s
+        - gqa8e4kc1rlc8o8g683emqg85k

@@ -65,14 +65,27 @@ For each event whose `current.status` is `searching` or `found` (skip `on_calend
 
 ### 6. Sync to calendar
 
-Only for events at `high` confidence:
+Only for events at `high` confidence.
 
-For each index `N` in `current.occurrences`:
+**6a. Reconcile orphaned state.** Before creating any new calendar entries, check whether entries for this event's occurrences already exist on the user's calendar but got disconnected from the YAML (typical cause: a hand-edit reset `calendar_event_ids: []`, or a prior run crashed after the create but before the YAML write).
 
-- If `calendar_event_ids[N]` is empty: call `mcp__claude_ai_Google_Calendar__create_event` on the user's primary calendar with:
+For each index `N` in `current.occurrences` where `calendar_event_ids[N]` is empty:
+
+1. Call `mcp__claude_ai_Google_Calendar__list_events` on the user's primary calendar for a window covering `occurrence.start` through `occurrence.end + 1 day`.
+2. Look for entries where ALL of:
+   - `summary` starts with `[Tentative]` (or `[Estimated]` if reconciling an estimate-event placeholder)
+   - `description` contains the event's `source_url` OR the signature line `Auto-added by the fun-calendar skill`
+   - `start.date` equals `occurrence.start`
+3. If **exactly one** match: re-link — store the existing calendar id in `calendar_event_ids[N]` and skip the create for this slot. Do not modify the entry.
+4. If **zero** matches: fall through to 6b and create normally.
+5. If **multiple** matches: report as ambiguous in the run summary, leave `calendar_event_ids[N]` empty, skip the create, and let the user investigate. Do not guess.
+
+**6b. Create / update / delete.** For each index `N` in `current.occurrences`:
+
+- If `calendar_event_ids[N]` is still empty (no reconciliation match): call `mcp__claude_ai_Google_Calendar__create_event` on the user's primary calendar with:
   - `summary`: `[Tentative] <Name>` — include the year if the event name doesn't already reference it.
   - All-day event (`start.date` and `end.date`; Google Calendar all-day end is exclusive, so `end.date = occurrence.end + 1 day`).
-  - `description`: the `source_url`, the date this was auto-added, and a short line: "Auto-added by the fun-calendar skill — please confirm the date and strip the [Tentative] prefix once verified."
+  - `description`: the `source_url`, the date auto-added, and the line `Auto-added by the fun-calendar skill — please confirm the date and strip the [Tentative] prefix once verified.` (This exact signature is what step 6a matches on; do not remove or reword it.)
   - Store the returned event id in `calendar_event_ids[N]`.
 - If `calendar_event_ids[N]` is set but the stored dates differ from the occurrence: call `update_event` to correct the entry. Do not create a second calendar entry.
 - If a previously-stored occurrence has disappeared from the new extraction (rare — e.g. WDFW cancelled an open day): call `delete_event` and remove the id and occurrence.
@@ -107,7 +120,7 @@ Print a concise summary to the user:
 
 ## Edge cases
 
-- **Duplicate prevention.** Never create a calendar entry when `calendar_event_ids[N]` is already non-empty. Trust the stored id.
+- **Duplicate prevention.** Never create a calendar entry when `calendar_event_ids[N]` is already non-empty. Trust the stored id. For empty slots with matching pre-existing calendar entries, reconcile per 6a rather than creating duplicates.
 - **Ambiguous natural language** ("late August"). Don't guess a specific date. Leave `occurrences: []`, status `searching`, and note the ambiguity — that's what `/estimate-event` is for.
 - **Source-type mismatch.** If `regulatory_table` extraction fails to locate the expected row (e.g. WDFW restructured the page), fall back to treating the content as `free_text`, but cap confidence at `medium` — don't silently drop the event.
 - **Calendar API failure.** If `create_event` fails for one occurrence, continue with the others; record the successful ids. Leave the failed slot empty and the status at `found` (not `on_calendar`) so the next run retries.
