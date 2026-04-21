@@ -41,12 +41,14 @@ events:
           - {start: 2024-11-26, end: 2024-11-26}
     current:
       year: 2026
-      occurrences: []
-      status: searching
-      source_url: null
-      confidence: null
+      occurrences:
+        - {start: 2026-10-31, end: 2026-10-31}
+      status: on_calendar
+      source_url: https://ptsail.org/last-chance-regatta-main/
+      confidence: high
       last_checked: 2026-04-21
-      calendar_event_ids: []
+      calendar_event_ids:
+        - rhcr6knl0s0m9i4tp97hk9qp3o
 
   - id: rhodyfestival
     name: Rhody Fest
@@ -273,3 +275,43 @@ events:
       calendar_event_ids:
         - v87oovtuec32begh0q92gdv29s
         - gqa8e4kc1rlc8o8g683emqg85k
+
+  - id: cyc-pssc-small-boat
+    name: CYC PSSC Small Boat
+    category: sailing
+    typical_window: "September or October"
+    source_type: free_text
+    search_hints:
+      - "CYC PSSC Small Boat"
+      - "Corinthian Yacht Club Puget Sound Sailing Championship small boat"
+    authoritative_source: https://www.cycseattle.org/racing
+    research_group: null
+    history: []
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: 2026-04-21
+      calendar_event_ids: []
+
+  - id: centrum-voiceworks
+    name: Centrum Voiceworks
+    category: workshop
+    typical_window: "June"
+    source_type: free_text
+    search_hints:
+      - "Centrum Voiceworks"
+      - "Centrum Port Townsend Voiceworks dates"
+    authoritative_source: https://centrum.org/
+    research_group: null
+    history: []
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
