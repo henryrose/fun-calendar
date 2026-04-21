@@ -1,0 +1,108 @@
+# Fun Calendar — event watchlist.
+#
+# This file is read and rewritten by the `/check-events` skill. You can hand-edit it
+# or use `/add-event`. See README.md for schema details and status-value meanings.
+#
+# Adding a new event? The safest way is `/add-event` — it normalizes ids and prevents
+# duplicates. Hand-editing is fine for bulk changes.
+#
+# Each entry:
+#   id:                  slug, stable key, used for dedupe
+#   name:                display name used on calendar entries
+#   category:            freeform label for your own use
+#   typical_window:      plain-English hint about when this usually lands
+#   source_type:         free_text | regulatory_table
+#   search_hints:        queries the skill runs via WebSearch; include the year-agnostic form
+#   authoritative_source: canonical URL to WebFetch
+#   research_group:      optional shared-fetch key (groups events that share a source page)
+#   notes:               freeform reminder to future-you
+#   history:             past years' occurrences — feeds /estimate-event
+#   current:             mutable block rewritten on each /check-events run
+#     year, occurrences, status, source_url, confidence, last_checked, calendar_event_ids
+
+events:
+  - id: burning-man
+    name: Burning Man
+    category: festival
+    typical_window: "ends on US Labor Day; runs the preceding 8 days"
+    source_type: free_text
+    search_hints:
+      - "burning man dates"
+      - "site:burningman.org event dates"
+    authoritative_source: https://burningman.org
+    research_group: null
+    notes: "Extremely regular pattern — estimate is very safe if official page is quiet."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-08-24, end: 2025-09-01}
+      - year: 2024
+        occurrences:
+          - {start: 2024-08-25, end: 2024-09-02}
+      - year: 2023
+        occurrences:
+          - {start: 2023-08-27, end: 2023-09-04}
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
+
+  - id: bumbershoot
+    name: Bumbershoot
+    category: festival
+    typical_window: "Labor Day weekend in Seattle"
+    source_type: free_text
+    search_hints:
+      - "bumbershoot dates"
+      - "bumbershoot lineup 2026"
+    authoritative_source: https://bumbershoot.com
+    research_group: null
+    notes: "Dates typically announced later than Burning Man's. Watch for spring/summer announcements."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-08-30, end: 2025-08-31}
+      - year: 2024
+        occurrences:
+          - {start: 2024-08-31, end: 2024-09-01}
+      - year: 2023
+        occurrences:
+          - {start: 2023-09-02, end: 2023-09-03}
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
+
+  - id: wdfw-shrimp-area-8-1
+    name: "Shrimp Season — Marine Area 8-1 (Deception Pass / Hope Is. / Skagit Bay)"
+    category: shellfish
+    typical_window: "May, a handful of open days"
+    source_type: regulatory_table
+    search_hints:
+      - "WDFW spot shrimp season Marine Area 8-1"
+      - "Washington shrimp opener 2026"
+    authoritative_source: https://wdfw.wa.gov/fishing/shellfishing-regulations/shrimp/seasons
+    research_group: wdfw-shrimp-2026
+    notes: "WDFW publishes all Puget Sound shrimp openers together — research_group lets us fetch once and share across all wdfw-shrimp-* entries."
+    history:
+      - year: 2025
+        occurrences:
+          - {start: 2025-05-07, end: 2025-05-07}
+          - {start: 2025-05-10, end: 2025-05-10}
+          - {start: 2025-05-14, end: 2025-05-14}
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
