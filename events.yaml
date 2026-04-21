@@ -315,3 +315,43 @@ events:
       confidence: null
       last_checked: null
       calendar_event_ids: []
+
+  - id: centrum-fiddletunes
+    name: Centrum Fiddletunes
+    category: workshop
+    typical_window: "June/July"
+    source_type: free_text
+    search_hints:
+      - "Centrum Fiddletunes"
+      - "Centrum Port Townsend Fiddletunes dates"
+    authoritative_source: https://centrum.org/
+    research_group: null
+    history: []
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
+
+  - id: centrum-jazz
+    name: Centrum Jazz Port Townsend
+    category: workshop
+    typical_window: "Late July"
+    source_type: free_text
+    search_hints:
+      - "Centrum Jazz Port Townsend"
+      - "Centrum Port Townsend Jazz dates"
+    authoritative_source: https://centrum.org/
+    research_group: null
+    history: []
+    current:
+      year: 2026
+      occurrences: []
+      status: searching
+      source_url: null
+      confidence: null
+      last_checked: null
+      calendar_event_ids: []
